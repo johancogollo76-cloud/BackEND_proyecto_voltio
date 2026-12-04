@@ -5,5 +5,3 @@ USE tienda;
 
 ALTER TABLE productos
     ADD COLUMN imagen VARCHAR(500) NULL AFTER stock;
-
-ALTER TABLE productos ADD COLUMN imagen VARCHAR(500) NULL AFTER stock;

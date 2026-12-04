@@ -57,7 +57,7 @@ Las rutas de lectura son públicas. Crear, editar y borrar exigen el encabezado 
 | POST | `/productos` | Sí | Crea un producto (`nombre`, `precio`; `stock` e `imagen` opcionales) | 201, 400, 401 |
 | PUT | `/productos/:id` | Sí | Reemplaza el producto completo | 200, 400, 401, 404 |
 | PATCH | `/productos/:id` | Sí | Cambia solo los campos enviados (`nombre`, `precio`, `stock`, `imagen`) | 200, 400, 401, 404 |
-| DELETE | `/productos/:id` | Sí + admin | Elimina el producto | 204, 401, 403, 404 |
+| DELETE | `/productos/:id` | Sí + admin | Elimina el producto | 204, 400, 401, 403, 404 |
 
 Un `400` con un id que no es un número positivo, un JSON mal escrito o un campo inválido. Un `403` cuando el usuario no es administrador.
 
@@ -109,7 +109,12 @@ proyecto-back/
 
 ## Colección de Postman
 
-Importa [`postman/proyecto-productos.postman_collection.json`](postman/proyecto-productos.postman_collection.json). El orden sugerido es **Registro → Login → Productos**: el login guarda el token y el POST guarda el id del producto creado, así que las demás peticiones funcionan solas. Cada petición trae una prueba con el código de estado esperado.
+Importa [`postman/proyecto-productos.postman_collection.json`](postman/proyecto-productos.postman_collection.json). Cada petición comprueba el código de estado esperado.
+
+1. Ejecuta **Registro (201)** con un correo nuevo. Usa ese mismo correo en las peticiones de registro repetido y login.
+2. Antes del login, [asigna el rol de administrador](#volver-administrador-a-un-usuario) en MySQL al usuario que acabas de registrar.
+3. Ejecuta **Login (200) - guarda el token** y luego las peticiones de **Productos** en el orden de la colección. El login guarda el token y el POST de creación guarda el id que usan las peticiones siguientes.
+4. **DELETE (204)** usa el id del producto creado en la prueba. Con el rol `usuario`, la API devuelve `403`.
 
 ## Retos
 
